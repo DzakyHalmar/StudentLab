@@ -1,3 +1,31 @@
 <resources>
     <string name="app_name">StudentLab</string>
+    <string name="title_form">Student Registration Form</string>
+    <string name="label_fullname">Fullname</string>
+    <string name="hint_fullname">Enter Fullname</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Enter Password</string>
+    <string name="label_email">Email</string>
+    <string name="hint_email">Enter Email</string>
+    <string name="label_address">Address</string>
+    <string name="hint_address">Enter Address</string>
+    <string name="label_jurusan">Jurusan</string>
+    <string name="label_semester">Semester</string>
+    <string name="label_agreement">Agreement</string>
+    <string name="checkbox_agreement">Saya menyetujui data yang diinput</string>
+    <string name="btn_register">Register</string>
+    <string name="result_placeholder">Hasil akan muncul di sini</string>
+    <string name="error_all_fields">Semua field harus diisi!</string>
+    <string name="error_pilih_jurusan">Silakan pilih jurusan</string>
+    <string name="error_pilih_semester">Silakan pilih semester</string>
+    <string name="error_agreement">Anda harus menyetujui agreement</string>
+    <string name="registration_success">Registrasi berhasil!</string>
+    <string name="data_registered">Data yang Didaftarkan:</string>
+
+    <string-array name="jurusan_array">
+        <item>-- Pilih Jurusan --</item>
+        <item>Teknik Informatika</item>
+        <item>Sistem Informasi</item>
+        <item>Ilmu Komputer</item>
+    </string-array>
 </resources>

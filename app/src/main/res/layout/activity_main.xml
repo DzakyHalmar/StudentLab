@@ -1,69 +1,226 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:padding="16dp">
 
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:layout_marginBottom="10dp"
-        app:srcCompat="@drawable/bl_logo" />
-
-    <TextView
-        android:id="@+id/textView"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif"
-        android:text="Student Registration Form"
-        android:textAlignment="center"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:orientation="vertical">
 
-    <EditText
-    android:id="@+id/txt_fullname"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:inputType="text"
-    android:hint="Enter Fullname"/>
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginBottom="8dp"
+            app:srcCompat="@drawable/bl_logo" />
 
-    <EditText
-        android:id="@+id/txt_password"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="textPassword"
-        android:hint="Enter Password"/>
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:text="@string/title_form"
+            android:textAlignment="center"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
 
-    <EditText
-        android:id="@+id/txt_email"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="textEmailAddress"
-        android:hint="Enter Email"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/label_fullname"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+        <EditText
+            android:id="@+id/txt_fullname"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_fullname"
+            android:inputType="textPersonName" />
 
-    <EditText
-        android:id="@+id/txt_address"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="textPostalAddress"
-        android:hint="Enter Address"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_password"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+        <EditText
+            android:id="@+id/txt_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_password"
+            android:inputType="textPassword" />
 
-    <Button
-    android:id="@+id/btn_register"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="Register" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_email"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+        <EditText
+            android:id="@+id/txt_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_email"
+            android:inputType="textEmailAddress" />
 
-    <TextView
-        android:id="@+id/tv_result"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text=""
-        android:textSize="16sp"
-        android:textColor="#333333" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_address"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+        <EditText
+            android:id="@+id/txt_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_address"
+            android:inputType="text" />
 
-</LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_jurusan"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+        <Spinner
+            android:id="@+id/spinner_jurusan"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/spinner_bg"
+            android:entries="@array/jurusan_array"
+            android:paddingStart="12dp"
+            android:paddingEnd="40dp" />
+        <TextView
+            android:id="@+id/error_jurusan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FF0000"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_semester"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+        <RadioGroup
+            android:id="@+id/rg_semester"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton
+                android:id="@+id/rb_genap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Genap 2025/2026" />
+            <RadioButton
+                android:id="@+id/rb_gasal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Gasal 2025/2026" />
+        </RadioGroup>
+        <TextView
+            android:id="@+id/error_semester"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FF0000"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_agreement"
+            android:textColor="#333333"
+            android:textSize="14sp" />
+        <CheckBox
+            android:id="@+id/cb_agreement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/checkbox_agreement" />
+        <TextView
+            android:id="@+id/error_agreement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FF0000"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btn_register"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#3F51B5"
+            android:text="@string/btn_register"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
+        <LinearLayout
+            android:id="@+id/result_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/result_bg"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/data_registered"
+                android:textColor="#3F51B5"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginBottom="12dp"/>
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView android:text="@string/label_fullname" android:textColor="#333333" android:textSize="14sp" android:paddingEnd="12dp"/>
+                    <TextView android:text=":" android:textColor="#333333" android:textSize="14sp" android:paddingEnd="12dp"/>
+                    <TextView android:id="@+id/res_nama" android:textColor="#333333" android:textSize="14sp"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView android:text="@string/label_email" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:text=":" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:id="@+id/res_email" android:textColor="#333333" android:textSize="14sp"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView android:text="@string/label_address" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:text=":" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:id="@+id/res_address" android:textColor="#333333" android:textSize="14sp"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView android:text="@string/label_jurusan" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:text=":" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:id="@+id/res_jurusan" android:textColor="#333333" android:textSize="14sp"/>
+                </TableRow>
+
+                <TableRow android:layout_marginBottom="4dp">
+                    <TextView android:text="@string/label_semester" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:text=":" android:textColor="#333333" android:textSize="14sp"/>
+                    <TextView android:id="@+id/res_semester" android:textColor="#333333" android:textSize="14sp"/>
+                </TableRow>
+            </TableLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
